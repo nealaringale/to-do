@@ -1,0 +1,46 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- 3D Base Shadow Slab (Terracotta color) -->
+    <path
+        android:fillColor="#E2847A"
+        android:pathData="M 33 33
+                          L 81 33
+                          A 6 6 0 0 1 87 39
+                          L 87 81
+                          A 6 6 0 0 1 81 87
+                          L 33 87
+                          A 6 6 0 0 1 27 81
+                          L 27 39
+                          A 6 6 0 0 1 33 33 Z" />
+                          
+    <!-- Core Front Plate (Pure Alabaster Ceramic) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#1E212D"
+        android:strokeWidth="2.5"
+        android:pathData="M 29 29
+                          L 77 29
+                          A 6 6 0 0 1 83 35
+                          L 83 77
+                          A 6 6 0 0 1 77 83
+                          L 29 83
+                          A 6 6 0 0 1 23 77
+                          L 23 35
+                          A 6 6 0 0 1 29 29 Z" />
+                          
+    <!-- Tactile Embossed Checkmark Symbol -->
+    <path
+        android:fillColor="#1E212D"
+        android:pathData="M 39 52
+                          L 48 61
+                          L 67 39
+                          C 68.5 37.5 70.5 39.5 69 41
+                          L 49.5 64.5
+                          C 48.5 65.5 47.5 65.5 46.5 64.5
+                          L 36.5 54.5
+                          C 35 53 37.5 50.5 39 52 Z" />
+</vector>

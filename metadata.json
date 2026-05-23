@@ -1,0 +1,6 @@
+{
+  "name": "Slab ToDo",
+  "description": "Tactile 3D physical workspace to mold tasks, fully synchronized over the cloud across multiple devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

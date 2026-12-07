@@ -4,7 +4,7 @@ on:
   push:
     branches: [feature/daywell-companion]
     paths:
-      - 'daywell-source.zip'
+      - 'daywell-source.tar.xz.b64'
   workflow_dispatch:
 
 permissions:
@@ -25,8 +25,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.9.3'
-      - name: Extract Daywell module
-        run: unzip -o daywell-source.zip -d .
+      - name: Decode and extract Daywell source
+        run: |
+          base64 --decode daywell-source.tar.xz.b64 > daywell-source.tar.xz
+          tar -xJf daywell-source.tar.xz
       - name: Build and test
         run: gradle :daywell:testDebugUnitTest :daywell:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4

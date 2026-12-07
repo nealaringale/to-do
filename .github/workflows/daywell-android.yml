@@ -5,8 +5,6 @@ on:
     branches: [feature/daywell-companion]
     paths:
       - 'daywell-source.zip'
-      - 'DAYWELL.md'
-      - '.github/workflows/daywell-android.yml'
   workflow_dispatch:
 
 permissions:

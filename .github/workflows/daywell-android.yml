@@ -1,0 +1,39 @@
+name: Daywell Android build
+
+on:
+  push:
+    branches: [feature/daywell-companion]
+    paths:
+      - 'daywell-source.zip'
+      - 'DAYWELL.md'
+      - '.github/workflows/daywell-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.3'
+      - name: Extract Daywell module
+        run: unzip -o daywell-source.zip -d .
+      - name: Build and test
+        run: gradle :daywell:testDebugUnitTest :daywell:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daywell-debug-apk
+          path: daywell/build/outputs/apk/debug/daywell-debug.apk
+          if-no-files-found: error
+          retention-days: 14

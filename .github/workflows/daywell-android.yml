@@ -6,6 +6,8 @@ on:
     paths:
       - 'daywell-source.b64.*'
       - 'DAYWELL.md'
+      - 'daywell-branding.patch'
+      - '.github/workflows/daywell-android.yml'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +26,8 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: ''
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - uses: gradle/actions/setup-gradle@v4
@@ -33,6 +37,7 @@ jobs:
         run: |
           cat daywell-source.b64.00 daywell-source.b64.01 daywell-source.b64.02 daywell-source.b64.03 | base64 --decode > daywell-source.tar.xz
           tar -xJf daywell-source.tar.xz
+          patch -p1 < daywell-branding.patch
       - name: Build and test
         run: gradle :daywell:testDebugUnitTest :daywell:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
